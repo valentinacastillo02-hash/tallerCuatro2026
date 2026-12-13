@@ -26,7 +26,7 @@ public class Reproduccion {
 	private int indiceActual = 0;
 	private PlayList lista;
 	private JProgressBar Barra;
-	
+	private static Visual v = new Visual(clip, formato, bloquesAudio);
 	 
 	public Ecualizador getEstra() {
 		return estra;
