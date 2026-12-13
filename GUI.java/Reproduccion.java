@@ -1,5 +1,7 @@
 package GUI;
 
+package DominioSistema;
+
 import java.io.File;
 import java.io.IOException;
 
@@ -11,14 +13,7 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JProgressBar;
-
-import DominioSistema.Ecualizador;
-import DominioSistema.Flat;
-import DominioSistema.PlayList;
-import DominioSistema.Visual;
-import DominioSistema.cancion;
 
 public class Reproduccion {
 	private Ecualizador estra;
@@ -27,18 +22,18 @@ public class Reproduccion {
 	private double medios;
 	private static byte[] bloquesAudio;
 	private static AudioFormat formato;
-	private static Clip clip=null;
-	private static Visual v = new Visual(clip, formato, bloquesAudio);
+	private static Clip clip;
+	private static Visual v = new Visual();
 	private static Ecualizador actual = null;
 	private static long pausar=0;
 	private int indiceActual = 0;
 	private PlayList lista;
 	private JProgressBar Barra;
-	private static Clip clipActual=null;
-	
 	
 	 
-	
+	public Ecualizador getEstra() {
+		return estra;
+	}
 	public void setGraves(double graves) {
 		this.graves = graves;
 	}
@@ -71,6 +66,35 @@ public class Reproduccion {
 	}
 	
 
+
+	
+	public long getPocisionActual(){
+		return clip.getMicrosecondPosition();
+	}
+	public void aplicarpresen() {
+		if(estra!= null) {
+			estra.aplicar(this);
+		}
+	}
+	public byte[] getBloquesAudio() {
+		return bloquesAudio;
+	}
+	public AudioFormat getFormato() {
+		return formato;
+	}
+	public Clip getClip() {
+		return clip;
+	}
+	
+
+	public int getProgreso() {
+		double actual=clip.getMicrosecondPosition();
+		double total = clip.getMicrosecondLength();
+		
+		return (int)((actual*100)/total);
+	}
+	
+
 	public int getFrameActual() {
 		return clip.getFramePosition();
 	}
@@ -78,9 +102,8 @@ public class Reproduccion {
 	public long getPocisionActual(){
 		return clip.getMicrosecondPosition();
 	}
-	 
-    
+	
 
+	
 
-       
-    }
+}
